@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.tmp
+
+# Raw & private listing data (contains ilan_no / url / source records)
+data/raw/
+data/processed/oof_predictions_private.csv
+data/processed/value_points.geojson
+data/processed/value_points.gpkg
+data/processed/value_points.shp
+data/processed/value_points.dbf
+data/processed/value_points.shx
+data/processed/value_points.prj
+data/processed/value_points.cpg
+data/processed/regression_dataset.csv
+data/processed/regression_dataset_enriched.csv
+

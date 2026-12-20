@@ -1,0 +1,6 @@
+listing_id,ilce,imar_durumu,area_m2,price_tl,unit_tl_m2,kaks_emsal,gabari,tapu_durumu,latitude,longitude
+U001,Merkez,Konut,500,6500000,13000,0.60,9.50,Müstakil Tapulu,40.6485,29.2750
+U002,Çiftlikköy,Konut,420,4800000,11428.57,0.45,7.50,Müstakil Tapulu,40.6590,29.3220
+U003,Çınarcık,Villa,650,8200000,12615.38,0.30,6.50,Müstakil Tapulu,40.6410,29.1180
+U004,Altınova,Tarla,2500,4500000,1800,Belirtilmemiş,Belirtilmemiş,Müstakil Tapulu,40.6880,29.5050
+U005,Termal,Konut,600,5400000,9000,0.40,6.50,Hisseli Tapu,40.6060,29.1750

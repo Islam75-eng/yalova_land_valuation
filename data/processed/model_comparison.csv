@@ -1,0 +1,7 @@
+﻿Model,Default_R2_log,Default_RMSE_TL,Tuned_R2_log,Tuned_R2_log_std,Tuned_R2_TL,Tuned_RMSE_TL,Tuned_MAE_TL,Tuned_MAPE_pct,RandomCV_R2_log,RandomCV_RMSE_TL,Used_Smearing,Is_Tree
+Ensemble(LightGBM+ExtraTrees+RandomForest),,,0.6135,,0.1867,9527.2,3997.5,54.4,,,False,False
+LightGBM,0.5841,9645.1,0.618,0.0454,0.1861,9531.0,4058.9,50.77,0.7027,9149.4,True,True
+ExtraTrees,0.6042,9594.5,0.5668,0.2814,0.1828,9550.1,4030.3,59.87,0.6414,9491.5,True,True
+RandomForest,0.5932,9662.2,0.5965,0.117,0.1695,9627.9,4098.5,55.64,0.6987,9272.2,True,True
+XGBoost,0.477,9898.4,0.5899,0.0829,0.1544,9714.9,4112.6,57.37,0.7086,9176.8,True,True
+Ridge_Baseline,0.4914,11485.9,0.5218,0.3108,0.1294,9857.4,4880.4,66.67,0.7072,8795.4,False,False
