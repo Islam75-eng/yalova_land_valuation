@@ -41,7 +41,8 @@ st.markdown(
     <style>
     .block-container { padding-top: 1.4rem; padding-bottom: 2.2rem; }
     .identity-card {
-        background: #f8fafc;
+        background: #f8fafc !important;
+        color: #0f172a !important;
         border: 1px solid #cbd5e1;
         border-left: 4px solid #1d4ed8;
         border-radius: 6px;
@@ -50,23 +51,52 @@ st.markdown(
         line-height: 1.45;
         margin-bottom: 0.75rem;
     }
+    .identity-card p,
+    .identity-card span,
+    .identity-card div,
+    .identity-card strong,
+    .identity-card em {
+        color: #0f172a !important;
+    }
+    .identity-card code {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-weight: 600;
+    }
     .disclaimer-box {
-        background: #fffbeb;
+        background: #fffbeb !important;
         border: 1px solid #f59e0b;
         border-radius: 6px;
         padding: 0.65rem 0.85rem;
         font-size: 0.80rem;
-        color: #78350f;
+        color: #78350f !important;
         margin-top: 0.5rem;
+    }
+    .disclaimer-box p,
+    .disclaimer-box span,
+    .disclaimer-box div,
+    .disclaimer-box strong,
+    .disclaimer-box em {
+        color: #78350f !important;
     }
     .footer-box {
         margin-top: 2.5rem;
         padding: 0.9rem 1.1rem;
-        background: #f1f5f9;
+        background: #f1f5f9 !important;
         border-top: 2px solid #cbd5e1;
         border-radius: 6px;
         font-size: 0.82rem;
-        color: #334155;
+        color: #1e293b !important;
+    }
+    .footer-box p,
+    .footer-box span,
+    .footer-box div,
+    .footer-box strong,
+    .footer-box em,
+    .footer-box code {
+        color: #1e293b !important;
     }
     .badge-under { background:#dcfce7; color:#166534; padding:4px 10px; border-radius:999px; font-weight:700; display:inline-block; }
     .badge-fair  { background:#dbeafe; color:#1e40af; padding:4px 10px; border-radius:999px; font-weight:700; display:inline-block; }

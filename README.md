@@ -1,16 +1,17 @@
 # A GIS and ML-Based Land Parcel Valuation System for Decision Support
 
-[ZENODO_DOI_BADGE]
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25463671.svg)](https://doi.org/10.5281/zenodo.25463671)
 
-- **Course:** CME434 — Geographic Information Systems, Karabük University
+- **Course:** CME434 — Geographic Information Systems, Department of Computer Engineering, Karabük University
 - **Group:** `rex`
 - **Students:**
   - Eslam Magdi Radi Galal (`2210213613`)
   - Fathi (`2210213551`)
 - **Supervisor:** Dr. Öğr. Üyesi Sohaib K. M. Abujayyab
 - **Study Area:** Yalova Province, Türkiye (30 m spatial grid, `EPSG:32635` / UTM Zone 35N)
-- **Repository:** `[GITHUB_REPO_URL]`
-- **Hosted Web App:** `[HOSTED_APP_URL]`
+- **Repository:** [https://github.com/Islam75-eng/yalova_land_valuation](https://github.com/Islam75-eng/yalova_land_valuation)
+- **Hosted Web App:** [https://yalovalandvaluation-nt2dpvfmcvpw6hqkd4mrns.streamlit.app](https://yalovalandvaluation-nt2dpvfmcvpw6hqkd4mrns.streamlit.app)
+- **Zenodo Archive (DOI):** `10.5281/zenodo.25463671` ([https://doi.org/10.5281/zenodo.25463671](https://doi.org/10.5281/zenodo.25463671))
 
 ---
 

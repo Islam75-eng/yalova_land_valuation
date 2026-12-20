@@ -15,3 +15,6 @@ data/processed/value_points.cpg
 data/processed/regression_dataset.csv
 data/processed/regression_dataset_enriched.csv
 
+# Private deliverables & report drafts (local only)
+private_report/
+
