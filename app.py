@@ -40,17 +40,19 @@ st.markdown(
     """
     <style>
     .block-container { padding-top: 1.4rem; padding-bottom: 2.2rem; }
+    [data-testid="stSidebar"] .identity-card,
     .identity-card {
-        background: #f8fafc !important;
+        background-color: #f8fafc !important;
         color: #0f172a !important;
-        border: 1px solid #cbd5e1;
-        border-left: 4px solid #1d4ed8;
+        border: 1px solid #cbd5e1 !important;
+        border-left: 4px solid #1d4ed8 !important;
         border-radius: 6px;
         padding: 0.75rem 0.9rem;
         font-size: 0.84rem;
         line-height: 1.45;
         margin-bottom: 0.75rem;
     }
+    [data-testid="stSidebar"] .identity-card *,
     .identity-card p,
     .identity-card span,
     .identity-card div,
@@ -58,22 +60,25 @@ st.markdown(
     .identity-card em {
         color: #0f172a !important;
     }
+    [data-testid="stSidebar"] .identity-card code,
     .identity-card code {
-        background: #e2e8f0 !important;
+        background-color: #e2e8f0 !important;
         color: #0f172a !important;
         padding: 1px 5px;
         border-radius: 4px;
         font-weight: 600;
     }
+    [data-testid="stSidebar"] .disclaimer-box,
     .disclaimer-box {
-        background: #fffbeb !important;
-        border: 1px solid #f59e0b;
+        background-color: #fffbeb !important;
+        border: 1px solid #f59e0b !important;
         border-radius: 6px;
         padding: 0.65rem 0.85rem;
         font-size: 0.80rem;
         color: #78350f !important;
         margin-top: 0.5rem;
     }
+    [data-testid="stSidebar"] .disclaimer-box *,
     .disclaimer-box p,
     .disclaimer-box span,
     .disclaimer-box div,
@@ -81,22 +86,30 @@ st.markdown(
     .disclaimer-box em {
         color: #78350f !important;
     }
+    [data-testid="stAppViewContainer"] .footer-box,
     .footer-box {
         margin-top: 2.5rem;
         padding: 0.9rem 1.1rem;
-        background: #f1f5f9 !important;
-        border-top: 2px solid #cbd5e1;
+        background-color: #f1f5f9 !important;
+        border-top: 2px solid #cbd5e1 !important;
         border-radius: 6px;
         font-size: 0.82rem;
-        color: #1e293b !important;
+        color: #0f172a !important;
     }
+    [data-testid="stAppViewContainer"] .footer-box *,
     .footer-box p,
     .footer-box span,
     .footer-box div,
     .footer-box strong,
     .footer-box em,
     .footer-box code {
-        color: #1e293b !important;
+        color: #0f172a !important;
+    }
+    [data-testid="stAppViewContainer"] .footer-box code,
+    .footer-box code {
+        background-color: #e2e8f0 !important;
+        padding: 1px 5px;
+        border-radius: 4px;
     }
     .badge-under { background:#dcfce7; color:#166534; padding:4px 10px; border-radius:999px; font-weight:700; display:inline-block; }
     .badge-fair  { background:#dbeafe; color:#1e40af; padding:4px 10px; border-radius:999px; font-weight:700; display:inline-block; }
@@ -285,14 +298,14 @@ def render_sidebar() -> Tuple[str, bool]:
     with st.sidebar:
         st.markdown(
             f"""
-            <div class="identity-card">
-                <strong>{du.PROJECT_TITLE}</strong><br><br>
-                <strong>Course:</strong> {du.COURSE}<br>
-                <strong>Group:</strong> <code>{du.GROUP_NAME}</code><br>
-                <strong>Students:</strong><br>
-                • {du.STUDENTS[0]}<br>
-                • {du.STUDENTS[1]}<br>
-                <strong>Supervisor:</strong> {du.SUPERVISOR}
+            <div class="identity-card" style="background-color:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;border-left:4px solid #1d4ed8;border-radius:6px;padding:0.75rem 0.9rem;font-size:0.84rem;line-height:1.45;margin-bottom:0.75rem;">
+                <div style="color:#0f172a;font-weight:700;margin-bottom:0.45rem;">{du.PROJECT_TITLE}</div>
+                <div style="color:#0f172a;"><strong style="color:#0f172a;">Course:</strong> <span style="color:#0f172a;">{du.COURSE}</span></div>
+                <div style="color:#0f172a;"><strong style="color:#0f172a;">Group:</strong> <code style="background-color:#e2e8f0;color:#0f172a;padding:1px 5px;border-radius:4px;font-weight:600;">{du.GROUP_NAME}</code></div>
+                <div style="color:#0f172a;"><strong style="color:#0f172a;">Students:</strong></div>
+                <div style="color:#0f172a;">• {du.STUDENTS[0]}</div>
+                <div style="color:#0f172a;">• {du.STUDENTS[1]}</div>
+                <div style="color:#0f172a;"><strong style="color:#0f172a;">Supervisor:</strong> <span style="color:#0f172a;">{du.SUPERVISOR}</span></div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -338,7 +351,7 @@ def render_sidebar() -> Tuple[str, bool]:
                 st.rerun()
 
         st.markdown(
-            f'<div class="disclaimer-box">⚠️ {du.DISCLAIMER_TEXT}</div>',
+            f'<div class="disclaimer-box" style="background-color:#fffbeb;color:#78350f;border:1px solid #f59e0b;border-radius:6px;padding:0.65rem 0.85rem;font-size:0.80rem;margin-top:0.5rem;">⚠️ <span style="color:#78350f;">{du.DISCLAIMER_TEXT}</span></div>',
             unsafe_allow_html=True,
         )
 
@@ -348,13 +361,13 @@ def render_sidebar() -> Tuple[str, bool]:
 def render_footer() -> None:
     st.markdown(
         f"""
-        <div class="footer-box">
-            <strong>{du.PROJECT_TITLE}</strong> &nbsp;|&nbsp;
-            <strong>Group:</strong> <code>{du.GROUP_NAME}</code> &nbsp;|&nbsp;
-            <strong>Students:</strong> {du.STUDENTS[0]} &amp; {du.STUDENTS[1]} &nbsp;|&nbsp;
-            <strong>Supervisor:</strong> {du.SUPERVISOR} &nbsp;|&nbsp;
-            <strong>Course:</strong> {du.COURSE}<br>
-            <em>{du.DISCLAIMER_TEXT}</em>
+        <div class="footer-box" style="margin-top:2.5rem;padding:0.9rem 1.1rem;background-color:#f1f5f9;color:#0f172a;border-top:2px solid #cbd5e1;border-radius:6px;font-size:0.82rem;">
+            <strong style="color:#0f172a;">{du.PROJECT_TITLE}</strong> &nbsp;|&nbsp;
+            <strong style="color:#0f172a;">Group:</strong> <code style="background-color:#e2e8f0;color:#0f172a;padding:1px 5px;border-radius:4px;">{du.GROUP_NAME}</code> &nbsp;|&nbsp;
+            <strong style="color:#0f172a;">Students:</strong> <span style="color:#0f172a;">{du.STUDENTS[0]} &amp; {du.STUDENTS[1]}</span> &nbsp;|&nbsp;
+            <strong style="color:#0f172a;">Supervisor:</strong> <span style="color:#0f172a;">{du.SUPERVISOR}</span> &nbsp;|&nbsp;
+            <strong style="color:#0f172a;">Course:</strong> <span style="color:#0f172a;">{du.COURSE}</span><br>
+            <em style="color:#334155;">{du.DISCLAIMER_TEXT}</em>
         </div>
         """,
         unsafe_allow_html=True,
