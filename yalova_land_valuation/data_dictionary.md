@@ -2,7 +2,7 @@
 
 **Course:** CME434 — Geographic Information Systems (Department of Computer Engineering, Karabük University)  
 **Supervisor:** Dr. Öğr. Üyesi Sohaib K. M. Abujayyab  
-**Group Members:** `[Student 1 Name (ID)]`, `[Student 2 Name (ID)]`, `[Student 3 Name (ID)]`, `[Student 4 Name (ID)]`  
+**Group (`rex`):** `Eslam Magdi Radi Galal (2210213613)`, `Fathi (2210213551)`  
 **Study Area:** Yalova Province, Türkiye (`FAO/GAUL/2015/level1`, `ADM1_NAME = Yalova`)  
 **Sample Size:** 303 unique land (`Satılık Arsa`) listings across 6 districts  
 **Collection Final Date:** 2026-12-20  
