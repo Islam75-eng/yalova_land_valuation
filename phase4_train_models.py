@@ -30,7 +30,7 @@ warnings.filterwarnings("ignore", category=UserWarning)
 warnings.filterwarnings("ignore", category=FutureWarning)
 
 # =========================
-# 1. الإعدادات والمسارات
+# 1. Configuration and Paths
 # =========================
 DATA_PATH = "data/processed/regression_dataset.csv"
 RASTERS_DIR = "data/rasters"
@@ -41,16 +41,16 @@ os.makedirs(MODELS_DIR, exist_ok=True)
 os.makedirs(IMG_DIR, exist_ok=True)
 os.makedirs(OUT_DIR, exist_ok=True)
 
-# وضع المتغيرات للموديل النهائي المحفوظ:
-# "spatial_grid_ready" = الأفضل لخريطة الـ 30م في المرحلة 5 (بدون عمود ilce النصي، مع x,y وكل الطبقات)
-# "full_with_ilce"     = يشمل عمود ilce أيضاً
-# "pure_env_ad"        = بدون x,y وبدون ilce (تقييم بيئي/وصول بحت)
+# Feature mode for the final saved model:
+# "spatial_grid_ready" = Best for Phase 5 30m mapping (excludes district text ilce; uses x, y and all rasters)
+# "full_with_ilce"     = Includes categorical ilce column
+# "pure_env_ad"        = Excludes x, y and ilce (pure environmental/accessibility valuation)
 FEATURE_MODE = "spatial_grid_ready"
 RANDOM_STATE = 42
-BUF_WINDOW_PX = 11  # 11 * 30m = نافذة 330m x 330m حول كل نقطة
+BUF_WINDOW_PX = 11  # 11 * 30m = 330m x 330m neighborhood window around each point
 
 # =========================
-# 2. دوال تنظيف وتجهيز
+# 2. Data Cleaning & Preparation Utilities
 # =========================
 def parse_building_param(val, max_reasonable=200.0):
     if pd.isna(val):
@@ -85,7 +85,7 @@ def to_clean_object_series(s):
 
 
 def compute_and_sample_local_buffers(df):
-    """ينشئ 4 طبقات متوسط محلي ونسبة بناء محلياً من GeoTIFFs الموجودة بدون أي API خارجي."""
+    """Generate 4 local 330m moving-window mean and built-up share rasters offline without external APIs."""
     base_layers = {
         "ndvi_buf330m": ("yalova_ndvi_30m.tif", False),
         "ndbi_buf330m": ("yalova_ndbi_30m.tif", False),
@@ -99,7 +99,7 @@ def compute_and_sample_local_buffers(df):
         in_path = os.path.join(RASTERS_DIR, fname)
         out_path = os.path.join(RASTERS_DIR, f"yalova_{col_name}_30m.tif")
         if not os.path.exists(in_path):
-            print(f"  ⚠ تخطي {col_name}: الملف غير موجود ({in_path})")
+            print(f"  [WARN] Skipping {col_name}: file not found ({in_path})")
             continue
 
         with rasterio.open(in_path) as src:
@@ -111,7 +111,7 @@ def compute_and_sample_local_buffers(df):
 
         valid = np.isfinite(arr).astype(np.float32)
         if is_builtup_share:
-            # كود ESA WorldCover للمناطق المبنية = 50
+            # ESA WorldCover built-up class code = 50
             signal = np.where(valid > 0, (np.round(arr) == 50).astype(np.float32), 0.0)
         else:
             signal = np.where(valid > 0, arr, 0.0)
@@ -129,7 +129,7 @@ def compute_and_sample_local_buffers(df):
 
         df[col_name] = vals
         added.append(col_name)
-        print(f"  ✔ تمت إضافة طبقة ومتغير محلي (330m): {col_name}")
+        print(f"  [OK] Added local 330m buffer raster & feature: {col_name}")
 
     return df, added
 
@@ -175,58 +175,58 @@ def clean_feature_label(name):
 
 
 # =========================
-# 3. قراءة البيانات والتدقيق
+# 3. Data Loading & Validation
 # =========================
 if not os.path.exists(DATA_PATH):
-    raise FileNotFoundError(f"لم يتم العثور على {DATA_PATH}")
+    raise FileNotFoundError(f"Dataset not found: {DATA_PATH}")
 
 df = pd.read_csv(DATA_PATH)
-print(f"✔ تم تحميل البيانات: {df.shape[0]} صف، {df.shape[1]} عمود")
+print(f"[OK] Loaded dataset: {df.shape[0]} rows, {df.shape[1]} columns")
 
-# التحقق من صحة الهدف والإحداثيات
+# Validate target variable and projected coordinates
 for c in ["area_m2", "unit_tl_m2", "x", "y"]:
     df[c] = pd.to_numeric(df[c], errors="coerce")
 df = df.dropna(subset=["unit_tl_m2", "x", "y"]).copy()
 df = df[df["unit_tl_m2"] > 0].reset_index(drop=True)
 
-# تدقيق توزيع الأسعار والقيم المفقودة في الـ 14 طبقة Raster
+# Audit price distribution and missing values across the 14 base raster layers
 y_raw = df["unit_tl_m2"].astype(float).values
 y_log = np.log1p(y_raw)
 q = np.percentile(y_raw, [0, 1, 5, 25, 50, 75, 95, 99, 100])
-print(f"\n=== توزيع سعر المتر (TL/m²) لـ {len(df)} قطعة ===")
+print(f"\n=== Unit Price Distribution (TL/m²) for {len(df)} Parcels ===")
 print(f"  Min: {q[0]:,.0f} | P1: {q[1]:,.0f} | P5: {q[2]:,.0f} | Q1: {q[3]:,.0f} | Median: {q[4]:,.0f} | Q3: {q[5]:,.0f} | P95: {q[6]:,.0f} | P99: {q[7]:,.0f} | Max: {q[8]:,.0f}")
 
 raster_cols_check = [c for c in df.columns if c.startswith("dist_") or c in {"elevation", "slope", "ndvi", "ndbi", "mndwi", "viirs", "landcover"}]
 nan_report = df[raster_cols_check].isna().sum()
 nan_nonzero = nan_report[nan_report > 0]
 if len(nan_nonzero) > 0:
-    print("\n⚠ تحذير: توجد قيم مفقودة في طبقات Raster عند بعض النقاط (سيتم تعويضها بـ Median داخل الـ CV):")
+    print("\n[WARN] Missing values detected in raster layers at some points (will be median-imputed inside CV):")
     print(nan_nonzero.to_string())
 else:
-    print("✔ لا توجد أي قيم مفقودة في الـ 14 طبقة Raster.")
+    print("[OK] No missing values in the 14 base raster layers.")
 
 # =========================
-# 4. هندسة الخصائص المتقدمة
+# 4. Advanced Feature Engineering
 # =========================
-print("\nجاري توليد طبقات المتوسط المحلي ونسبة البناء (330m) محلياً...")
+print("\nGenerating local 330m neighborhood mean and built-up share rasters offline...")
 df, buf_cols = compute_and_sample_local_buffers(df)
 
-# تحويل kaks_emsal و gabari من نصوص إلى أرقام + أعلام الوجود
+# Parse kaks_emsal and gabari from text to numeric + presence flags
 if "kaks_emsal" in df.columns:
     df["kaks_emsal_num"] = df["kaks_emsal"].apply(lambda v: parse_building_param(v, max_reasonable=10.0))
     df["has_emsal"] = df["kaks_emsal_num"].notna().astype(float)
-    print(f"  ✔ kaks_emsal رقمي: {int(df['has_emsal'].sum())}/{len(df)} قيمة صالحة")
+    print(f"  [OK] Numeric kaks_emsal: {int(df['has_emsal'].sum())}/{len(df)} valid values")
 if "gabari" in df.columns:
     df["gabari_num"] = df["gabari"].apply(lambda v: parse_building_param(v, max_reasonable=100.0))
     df["has_gabari"] = df["gabari_num"].notna().astype(float)
-    print(f"  ✔ gabari رقمي: {int(df['has_gabari'].sum())}/{len(df)} قيمة صالحة")
+    print(f"  [OK] Numeric gabari: {int(df['has_gabari'].sum())}/{len(df)} valid values")
 
-# تصحيح أكواد landcover الفئوية (50.0 -> "50")
+# Normalize categorical landcover codes (50.0 -> "50")
 if "landcover" in df.columns:
     lc_num = pd.to_numeric(df["landcover"], errors="coerce")
     df["landcover"] = lc_num.round().astype("Int64").astype(str).replace("<NA>", np.nan)
 
-# خصائص مجال عقاري (Domain Feature Engineering) قابلة للحساب لكل خلية 30م
+# Domain real-estate feature engineering computable for every 30m grid cell
 df["log_area_m2"] = np.log1p(np.clip(df["area_m2"].values, 0, None))
 dist_cols = [c for c in df.columns if c.startswith("dist_")]
 log_dist_cols = []
@@ -243,12 +243,12 @@ if "tapu_durumu" in df.columns:
 if "ndbi" in df.columns and "ndvi" in df.columns:
     df["built_minus_veg"] = pd.to_numeric(df["ndbi"], errors="coerce") - pd.to_numeric(df["ndvi"], errors="coerce")
 
-# حفظ نسخة Dataset المُثراة للاستخدام لاحقاً
+# Save enriched dataset for downstream analysis
 enriched_path = os.path.join(OUT_DIR, "regression_dataset_enriched.csv")
 df.to_csv(enriched_path, index=False, encoding="utf-8-sig")
-print(f"✔ تم حفظ البيانات المُثراة في: {enriched_path} ({df.shape[1]} عمود)")
+print(f"[OK] Saved enriched dataset to: {enriched_path} ({df.shape[1]} columns)")
 
-# تعريف مجموعات الخصائص (للتحقق من أفضل مجموعة)
+# Define candidate feature sets for ablation testing
 base_num_cols = [
     c for c in (
         ["area_m2", "log_area_m2", "kaks_emsal_num", "has_emsal", "gabari_num", "has_gabari",
@@ -270,7 +270,7 @@ feature_sets = {
 }
 
 # =========================
-# 5. Spatial Block CV (5 كتل مكانية)
+# 5. Spatial Block CV (5 spatial clusters)
 # =========================
 xy_scaled = StandardScaler().fit_transform(df[["x", "y"]].values)
 kmeans = KMeans(n_clusters=5, random_state=RANDOM_STATE, n_init=20)
@@ -278,14 +278,14 @@ spatial_groups = kmeans.fit_predict(xy_scaled)
 gkf = GroupKFold(n_splits=5)
 spatial_splits = list(gkf.split(df, y_log, groups=spatial_groups))
 
-print("\n=== توزيع الكتل المكانية (Spatial Block CV — 5 Folds) ===")
+print("\n=== Spatial Block Distribution (Spatial Block CV — 5 Folds) ===")
 for b in range(5):
     cnt = int((spatial_groups == b).sum())
     med = float(np.median(y_raw[spatial_groups == b]))
     top_ilce = df.loc[spatial_groups == b, "ilce"].mode().iloc[0] if "ilce" in df.columns else "-"
-    print(f"  Block {b}: {cnt:3d} نقطة | Median: {med:,.0f} TL/m² | الغالب: {top_ilce}")
+    print(f"  Block {b}: {cnt:3d} pts | Median: {med:,.0f} TL/m² | Dominant: {top_ilce}")
 
-# رسم خريطة الكتل المكانية للتقرير
+# Plot spatial CV blocks map for the report
 fig, ax = plt.subplots(figsize=(8.5, 5.5))
 sc = ax.scatter(df["x"], df["y"], c=spatial_groups, cmap="tab10", s=45, edgecolor="k", linewidth=0.4)
 for b in range(5):
@@ -301,9 +301,9 @@ plt.savefig(os.path.join(IMG_DIR, "spatial_cv_blocks.png"), dpi=200)
 plt.close()
 
 # =========================
-# 6. مقارنة مجموعات الخصائص (Ablation)
+# 6. Feature Set Ablation Comparison
 # =========================
-print("\n=== اختبار مقارنة مجموعات الخصائص (Ablation — RF Regularized, Spatial CV) ===")
+print("\n=== Feature Set Ablation Benchmark (RF Regularized, Spatial CV) ===")
 ablation_rows = []
 for fset_name, (ncols, ccols) in feature_sets.items():
     X_tmp = df[ncols + ccols].copy()
@@ -317,14 +317,14 @@ for fset_name, (ncols, ccols) in feature_sets.items():
     ablation_rows.append({"FeatureSet": fset_name, "N_cols": len(ncols) + len(ccols), **m})
     print(f"  {fset_name:20s} ({len(ncols)+len(ccols):2d} col): R²(log)={m['R2_log']:.4f} | R²(TL)={m['R2_TL']:.4f} | RMSE={m['RMSE_TL']:,.0f} | MAE={m['MAE_TL']:,.0f}")
 
-# استخدام المجموعة المختارة للموديل النهائي
+# Select configured feature set for final model training
 num_cols, cat_cols = feature_sets[FEATURE_MODE]
 feature_cols = num_cols + cat_cols
 X = df[feature_cols].copy()
-print(f"\n✔ المجموعة المعتمدة للتدريب ({FEATURE_MODE}): {len(num_cols)} رقمي + {len(cat_cols)} فئوي = {len(feature_cols)} عمود")
+print(f"\n[OK] Selected feature set ({FEATURE_MODE}): {len(num_cols)} numeric + {len(cat_cols)} categorical = {len(feature_cols)} columns")
 
 # =========================
-# 7. تعريف الموديلات والبحث عن المعاملات (Nested Spatial CV)
+# 7. Model Definitions & Hyperparameter Tuning (Nested Spatial CV)
 # =========================
 models_spec = {
     "Ridge_Baseline": (
@@ -397,11 +397,11 @@ best_params_full = {}
 final_pipelines = {}
 rand_kf = KFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
 
-print("\n=== التدريب والمقارنة: Default vs Tuned (Nested Spatial Block CV) ===")
+print("\n=== Model Training & Comparison: Default vs Tuned (Nested Spatial Block CV) ===")
 for name, (scale_num, estimator, param_grid, is_tree) in models_spec.items():
     prep = make_preprocessor(num_cols, cat_cols, scale_num=scale_num)
 
-    # أ) تقييم النسخة الافتراضية (Default) قبل الـ Tuning
+    # (a) Evaluate Default untuned baseline
     default_pipe = Pipeline([("prep", prep), ("model", estimator)])
     oof_def_log = np.zeros(len(X))
     for tr, va in spatial_splits:
@@ -409,7 +409,7 @@ for name, (scale_num, estimator, param_grid, is_tree) in models_spec.items():
         oof_def_log[va] = default_pipe.predict(X.iloc[va])
     m_def = calc_metrics(y_raw, backtransform(oof_def_log), y_log, oof_def_log)
 
-    # ب) Nested Spatial Block CV للنسخة المضبوطة (Tuned) — صفر تسريب بيانات!
+    # (b) Nested Spatial Block CV for Tuned model — zero data leakage
     oof_tuned_log = np.zeros(len(X))
     oof_tuned_smear_tl = np.zeros(len(X))
     fold_r2_log = []
@@ -447,7 +447,7 @@ for name, (scale_num, estimator, param_grid, is_tree) in models_spec.items():
     oof_store[name] = oof_tuned_log
     oof_store_smear[name] = oof_tuned_smear_tl if use_smear else backtransform(oof_tuned_log)
 
-    # ج) بحث نهائي على كامل البيانات باستخدام Spatial GroupKFold لاختيار المعاملات الإنتاجية
+    # (c) Final Spatial GroupKFold search on full dataset to select production hyperparameters
     final_search = RandomizedSearchCV(
         Pipeline([("prep", make_preprocessor(num_cols, cat_cols, scale_num=scale_num)), ("model", estimator)]),
         param_distributions=param_grid,
@@ -462,7 +462,7 @@ for name, (scale_num, estimator, param_grid, is_tree) in models_spec.items():
     final_pipelines[name] = best_pipe
     best_params_full[name] = {k: (v if isinstance(v, (int, float, str, bool)) or v is None else str(v)) for k, v in final_search.best_params_.items()}
 
-    # د) مقارنة مرجعية مع Random 5-Fold CV (لإثبات أثر الترابط المكاني في التقرير)
+    # (d) Reference comparison against Random 5-Fold CV (quantifies spatial leakage)
     oof_rand_log = np.zeros(len(X))
     for tr, va in rand_kf.split(X):
         p_copy = clone(best_pipe)
@@ -492,7 +492,7 @@ for name, (scale_num, estimator, param_grid, is_tree) in models_spec.items():
         f"Random R²(log)={r2_rand_log:.4f} | MAE={m_best['MAE_TL']:,.0f} | MAPE={m_best['MAPE_pct']:.1f}% | Smear={use_smear}"
     )
 
-# هـ) موديل مجمّع (Ensemble: متوسط أفضل 3 موديلات شجرية مختلفة)
+# (e) Ensemble model: average of top 3 tree-based regressors
 tree_df = pd.DataFrame([r for r in results if r["Is_Tree"]]).sort_values("Tuned_RMSE_TL")
 top3_names = tree_df["Model"].head(3).tolist()
 ens_oof_log = np.mean([oof_store[n] for n in top3_names], axis=0)
@@ -516,30 +516,30 @@ results.append({
 })
 print(f"  ⭐ {ens_label} | Spatial R²(log)={m_ens['R2_log']:.4f} (R² TL={m_ens['R2_TL']:.4f}) | RMSE={m_ens['RMSE_TL']:,.0f} TL/m² | MAPE={m_ens['MAPE_pct']:.1f}%")
 
-# حفظ جدول المقارنة
+# Save model comparison table
 res_df = pd.DataFrame(results).sort_values("Tuned_RMSE_TL").reset_index(drop=True)
 res_df.to_csv(os.path.join(OUT_DIR, "model_comparison.csv"), index=False, encoding="utf-8-sig")
 
-print("\n=== جدول المقارنة النهائي (مرتب حسب أقل Spatial CV RMSE) ===")
+print("\n=== Final Model Comparison Table (Sorted by Lowest Spatial CV RMSE) ===")
 cols_show = ["Model", "Default_RMSE_TL", "Tuned_R2_log", "Tuned_R2_TL", "Tuned_RMSE_TL", "Tuned_MAE_TL", "Tuned_MAPE_pct", "RandomCV_R2_log"]
 print(res_df[cols_show].to_string(index=False))
 
-# اختيار أفضل موديل شجري مفرد للحفظ (يدعم TreeSHAP الأصلي داخل تطبيق الويب DSS)
+# Select best single tree model to save (supports native TreeSHAP inside the web DSS)
 best_tree_row = res_df[res_df["Is_Tree"] == True].iloc[0]
 best_name = str(best_tree_row["Model"])
 best_use_smear = bool(best_tree_row["Used_Smearing"])
 final_pipe = final_pipelines[best_name]
 final_pipe.fit(X, y_log)
 
-# حساب معامل smearing النهائي على كامل البيانات (محافظ ومحدود)
+# Compute bounded Duan smearing factor on full training data
 final_tr_resid = np.clip(y_log - final_pipe.predict(X), -4.0, 4.0)
 final_smear = float(np.clip(np.mean(np.exp(final_tr_resid)), 0.85, 1.35)) if best_use_smear else 1.0
 
-# حفظ الموديل والبيانات الوصفية (متوافقة مع المرحلة 5 و 6)
+# Save model and metadata (compatible with Phase 5 mapping & Phase 6 DSS)
 model_path = os.path.join(MODELS_DIR, "best_model.joblib")
 joblib.dump(final_pipe, model_path)
 
-# حفظ قيم افتراضية للخرائط وتطبيق الويب
+# Save default feature values for 30m mapping and DSS web app
 defaults = {}
 for c in num_cols:
     defaults[c] = float(np.nanmedian(df[c].values))
@@ -569,11 +569,11 @@ metadata = {
 with open(os.path.join(MODELS_DIR, "model_metadata.json"), "w", encoding="utf-8") as f:
     json.dump(metadata, f, ensure_ascii=False, indent=2)
 
-print(f"\n✔ تم حفظ أفضل موديل شجري ({best_name}) في: {model_path}")
-print(f"✔ smearing_factor = {final_smear:.4f} | metadata في: models/model_metadata.json")
+print(f"\n[OK] Saved best tree model ({best_name}) to: {model_path}")
+print(f"[OK] smearing_factor = {final_smear:.4f} | metadata: models/model_metadata.json")
 
 # =========================
-# 8. حفظ تدقيق الأخطاء الشاذة (ملف خاص لا يُرفع على GitHub!)
+# 8. Save private outlier error audit (NEVER commit to GitHub!)
 # =========================
 best_oof_log = oof_store[best_name]
 best_oof_tl = oof_store_smear[best_name]
@@ -591,13 +591,13 @@ audit_df = pd.DataFrame({
 
 audit_path = os.path.join(OUT_DIR, "oof_predictions_private.csv")
 audit_df.to_csv(audit_path, index=False, encoding="utf-8-sig")
-print("\n=== أكبر 10 أخطاء تنبؤ (للمراجعة اليدوية — قد تكشف عن إعلان أو إحداثية شاذة) ===")
+print("\n=== Top 10 Prediction Errors (for manual audit of anomalous listings/coordinates) ===")
 print(audit_df.head(10).to_string(index=False))
 
 # =========================
-# 9. الرسومات الاحترافية للتقرير
+# 9. Publication-Quality Diagnostic & SHAP Figures for Report
 # =========================
-# أ) رسم مقارنة الموديلات (Default vs Tuned RMSE)
+# (a) Model comparison chart (Default vs Tuned RMSE)
 plot_df = res_df[res_df["Model"] != "Ridge_Baseline"].copy()
 fig, axes = plt.subplots(1, 2, figsize=(13, 5))
 y_pos = np.arange(len(plot_df))
@@ -624,7 +624,7 @@ plt.tight_layout()
 plt.savefig(os.path.join(IMG_DIR, "model_comparison_chart.png"), dpi=200)
 plt.close()
 
-# ب) تشخيص الموديل الأفضل (Actual vs Predicted + Residuals)
+# (b) Best model diagnostics (Actual vs Predicted + Residuals)
 fig, axes = plt.subplots(1, 3, figsize=(16, 5))
 axes[0].scatter(y_raw, best_oof_tl, alpha=0.65, s=28, edgecolor="k", linewidth=0.3)
 lims = [0, max(y_raw.max(), best_oof_tl.max()) * 1.05]
@@ -649,8 +649,8 @@ plt.tight_layout()
 plt.savefig(os.path.join(IMG_DIR, "model_diagnostics.png"), dpi=200)
 plt.close()
 
-# ج) تفسير أفضل موديل باستخدام SHAP (مع حماية ضد تعارض الإصدارات)
-print("\nجاري حساب قيم SHAP وحفظ الرسومات...")
+# (c) Explain best model with SHAP (with version-compatibility fallback)
+print("\nComputing SHAP values and saving plots...")
 prep_fit = final_pipe.named_steps["prep"]
 model_fit = final_pipe.named_steps["model"]
 X_tr = np.asarray(prep_fit.transform(X), dtype=float)
@@ -660,7 +660,7 @@ try:
     explainer = shap.TreeExplainer(model_fit)
     shap_values = explainer.shap_values(X_tr)
 except Exception as e:
-    print(f"  ⚠ TreeExplainer واجه تعارض إصدار ({e}) — التحويل تلقائياً إلى Kernel/Permutation Explainer...")
+    print(f"  [WARN] TreeExplainer version mismatch ({e}) — falling back to Permutation/Kernel Explainer...")
     explainer = shap.Explainer(model_fit.predict, X_tr[:min(100, len(X_tr))])
     shap_values = explainer(X_tr).values
 
@@ -681,11 +681,11 @@ plt.tight_layout()
 plt.savefig(os.path.join(IMG_DIR, "shap_importance_bar.png"), dpi=200, bbox_inches="tight")
 plt.close()
 
-print("\n🎉 تم الانتهاء من المرحلة 4 بالكامل بنجاح!")
-print("   الصور المحفوظة في images/:")
+print("\nPhase 4 completed successfully!")
+print("   Saved figures in images/:")
 print("   - spatial_cv_blocks.png")
 print("   - model_comparison_chart.png")
 print("   - model_diagnostics.png")
 print("   - shap_summary.png")
 print("   - shap_importance_bar.png")
-print("   ⚠ تذكير خصوصية: أضف data/processed/oof_predictions_private.csv إلى ملف .gitignore (يحتوي على ilan_no).")
+print("   [PRIVACY REMINDER] Keep data/processed/oof_predictions_private.csv in .gitignore (contains ilan_no).")

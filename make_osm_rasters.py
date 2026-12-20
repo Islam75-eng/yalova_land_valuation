@@ -23,7 +23,7 @@ PLACE = "Yalova, Turkey"
 ox.settings.use_cache = True
 ox.settings.timeout = 180
 
-# الملفين الناقصين فقط
+# Remaining OSM accessibility layers
 missing_layers = {
     "yalova_dist_parks_30m": {"leisure": ["park", "garden", "playground"]},
     "yalova_dist_coast_30m": {"natural": "coastline"}
