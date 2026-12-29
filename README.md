@@ -1,8 +1,8 @@
 # RexGeo (`v2.0.0`) — A GIS and ML-Based Land Parcel Valuation System for Decision Support
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25463671.svg)](https://doi.org/10.5281/zenodo.25463671)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25748087.svg)](https://doi.org/10.5281/zenodo.25748087)
 [![Live App](https://img.shields.io/badge/Streamlit-Live_Web_GIS_DSS-0D9488?logo=streamlit&logoColor=white)](https://yalovalandvaluation-nt2dpvfmcvpw6hqkd4mrns.streamlit.app)
-[![Release](https://img.shields.io/badge/Release-v2.0.0-0B192C)](https://github.com/Islam75-eng/yalova_land_valuation)
+[![Release](https://img.shields.io/badge/Release-v2.0.0-0B192C)](https://github.com/Islam75-eng/yalova_land_valuation/releases/tag/v2.0.0)
 [![CRS](https://img.shields.io/badge/CRS-EPSG%3A32635_(30_m)-1E3A5F)](data_dictionary.md)
 
 - **Course & University:** CME434 — Geographic Information Systems, Department of Computer Engineering, Karabük University
@@ -15,7 +15,7 @@
 - **Submission Date:** December 2026
 - **GitHub Repository:** [https://github.com/Islam75-eng/yalova_land_valuation](https://github.com/Islam75-eng/yalova_land_valuation)
 - **Live Hosted Web App (Streamlit):** [https://yalovalandvaluation-nt2dpvfmcvpw6hqkd4mrns.streamlit.app](https://yalovalandvaluation-nt2dpvfmcvpw6hqkd4mrns.streamlit.app)
-- **Zenodo Archive (`v1.0.0` DOI; `v2.0.0` release auto-versions via Zenodo):** `10.5281/zenodo.25463671` — [https://doi.org/10.5281/zenodo.25463671](https://doi.org/10.5281/zenodo.25463671)
+- **Zenodo Archive (`v2.0.0` DOI):** `10.5281/zenodo.25748087` — [https://doi.org/10.5281/zenodo.25748087](https://doi.org/10.5281/zenodo.25748087) *(All-versions Concept DOI: [`10.5281/zenodo.25463670`](https://doi.org/10.5281/zenodo.25463670); legacy `v1.0.0`: [`10.5281/zenodo.25463671`](https://doi.org/10.5281/zenodo.25463671))*
 
 ---
 

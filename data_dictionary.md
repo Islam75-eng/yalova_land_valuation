@@ -9,7 +9,7 @@
 **Study Area:** Yalova Province, Türkiye (6 districts: Merkez, Çiftlikköy, Çınarcık, Altınova, Armutlu, Termal; OSM land-only boundary `787.67 km²`; rasterized 30 m grid `788.85 km²` / `876,495` valid cells)  
 **Sample Size & Date Window:** `N = 302` audited bare-land listings (`2026-11-21` to `2026-12-28`)  
 **Coordinate Reference Systems:** `EPSG:4326` (WGS84, geographic degrees) and `EPSG:32635` (WGS84 / UTM Zone 35N, meters)  
-**Public Links:** [GitHub](https://github.com/Islam75-eng/yalova_land_valuation) | [Live Web App](https://yalovalandvaluation-nt2dpvfmcvpw6hqkd4mrns.streamlit.app) | [Zenodo DOI `10.5281/zenodo.25463671`](https://doi.org/10.5281/zenodo.25463671)
+**Public Links:** [GitHub](https://github.com/Islam75-eng/yalova_land_valuation) | [Live Web App](https://yalovalandvaluation-nt2dpvfmcvpw6hqkd4mrns.streamlit.app) | [Zenodo DOI `10.5281/zenodo.25748087`](https://doi.org/10.5281/zenodo.25748087)
 
 This metadata document follows the **GIS Metadata IDLQ Framework**: **I**nventory, **D**ata Definitions, Data **L**ineage, and Data **Q**uality.
 
