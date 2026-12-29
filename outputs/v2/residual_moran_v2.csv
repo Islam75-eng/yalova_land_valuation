@@ -1,0 +1,12 @@
+Model,Moran_I,Expected_I,z_sim,p_sim,Pct_Reduction_vs_Raw
+Raw_Target_log_unit_tl_m2,0.6887,-0.0033,22.7281,0.001,0.0
+Ridge_Tuned,0.2887,-0.0033,9.9092,0.001,58.08
+RandomForest_Tuned,0.245,-0.0033,8.2452,0.001,64.43
+ExtraTrees_Tuned,0.2622,-0.0033,8.6016,0.001,61.93
+XGBoost_Tuned,0.3081,-0.0033,10.2842,0.001,55.26
+LightGBM_Tuned,0.2357,-0.0033,7.9082,0.001,65.78
+CatBoost_Tuned,0.2356,-0.0033,7.9366,0.001,65.79
+CatBoost_Default,0.1896,-0.0033,6.4262,0.001,72.47
+Ensemble_Weighted,0.233,-0.0033,7.9254,0.001,66.17
+Regression_Kriging_Hybrid,0.2506,-0.0033,8.5335,0.001,63.61
+GPBoost_Spatial,0.3979,-0.0033,13.7564,0.001,42.23

@@ -1,0 +1,307 @@
+{
+  "check_name": "phase3_pre_phase4_sanity_check",
+  "timestamp_utc": "2026-12-29T03:40:26.943983+00:00",
+  "model_version": "v2.0.0",
+  "winning_model": "CatBoost_Default",
+  "privacy_safe": true,
+  "read_only_confirmed": true,
+  "check1_linear_scale_oof_metrics": {
+    "n_samples": 302,
+    "model": "CatBoost_Default",
+    "v2_metrics": {
+      "R2_log": 0.774,
+      "RMSE_log": 0.4706,
+      "R2_TL": 0.5387,
+      "RMSE_TL": 4824.2113,
+      "MAE_TL": 3057.4825,
+      "MedAE_TL": 1713.105,
+      "MAPE_pct": 39.9676,
+      "WAPE_pct": 30.8972
+    },
+    "v1_baseline_n302": {
+      "R2_log": 0.6265,
+      "RMSE_log": null,
+      "R2_TL": 0.3402,
+      "RMSE_TL": 5562.0,
+      "MAE_TL": 3625.9,
+      "MedAE_TL": null,
+      "MAPE_pct": 50.64,
+      "WAPE_pct": null
+    },
+    "comparison_table": [
+      {
+        "metric": "R2_log",
+        "v1_0_0_n302": 0.6265,
+        "v2_0_0_n302": 0.774,
+        "delta_v2_minus_v1": 0.1475,
+        "relative_change_pct": 23.54
+      },
+      {
+        "metric": "RMSE_log",
+        "v1_0_0_n302": null,
+        "v2_0_0_n302": 0.4706,
+        "delta_v2_minus_v1": null,
+        "relative_change_pct": null
+      },
+      {
+        "metric": "R2_TL",
+        "v1_0_0_n302": 0.3402,
+        "v2_0_0_n302": 0.5387,
+        "delta_v2_minus_v1": 0.1985,
+        "relative_change_pct": 58.35
+      },
+      {
+        "metric": "RMSE_TL",
+        "v1_0_0_n302": 5562.0,
+        "v2_0_0_n302": 4824.2113,
+        "delta_v2_minus_v1": -737.7887,
+        "relative_change_pct": -13.26
+      },
+      {
+        "metric": "MAE_TL",
+        "v1_0_0_n302": 3625.9,
+        "v2_0_0_n302": 3057.4825,
+        "delta_v2_minus_v1": -568.4175,
+        "relative_change_pct": -15.68
+      },
+      {
+        "metric": "MedAE_TL",
+        "v1_0_0_n302": null,
+        "v2_0_0_n302": 1713.105,
+        "delta_v2_minus_v1": null,
+        "relative_change_pct": null
+      },
+      {
+        "metric": "MAPE_pct",
+        "v1_0_0_n302": 50.64,
+        "v2_0_0_n302": 39.9676,
+        "delta_v2_minus_v1": -10.6724,
+        "relative_change_pct": -21.07
+      },
+      {
+        "metric": "WAPE_pct",
+        "v1_0_0_n302": null,
+        "v2_0_0_n302": 30.8972,
+        "delta_v2_minus_v1": null,
+        "relative_change_pct": null
+      }
+    ],
+    "metadata_p1_abs_diff": {
+      "R2_log_diff": 0.0,
+      "RMSE_log_diff": 0.0,
+      "R2_TL_diff": 0.0,
+      "RMSE_TL_diff": 0.000292,
+      "MAE_TL_diff": 5.6e-05,
+      "MedAE_TL_diff": 0.000415,
+      "MAPE_pct_diff": 1.1e-05
+    }
+  },
+  "check2_landcover_unseen_codes": {
+    "raster_file": "data/rasters_v2/yalova_v2_landcover_30m.tif",
+    "raster_crs": "EPSG:32635",
+    "raster_shape": [
+      1105,
+      2187
+    ],
+    "raster_dtype": "float32",
+    "raster_nodata": null,
+    "total_valid_pixels": 876495,
+    "raster_unique_codes": [
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60",
+      "80",
+      "90"
+    ],
+    "training_unique_codes": [
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "80"
+    ],
+    "training_code_counts": {
+      "10": 109,
+      "20": 9,
+      "30": 88,
+      "40": 32,
+      "50": 63,
+      "80": 1
+    },
+    "unseen_codes_in_raster": [
+      "60",
+      "90"
+    ],
+    "unseen_codes_pixel_share_pct": 0.6437,
+    "train_codes_absent_from_raster": [],
+    "probe_parcel": {
+      "area_m2": 575.0,
+      "imar_durumu": "Konut",
+      "tapu_durumu": "Müstakil Tapulu",
+      "is_imarli": 1,
+      "is_mustakil": 1,
+      "numeric_features": "dataset median (except log_area_m2, is_imarli, is_mustakil)",
+      "global_duan_smearing_factor": 1.017994
+    },
+    "all_finite": true,
+    "all_p10_lt_p90": true,
+    "pred_tl_min": 9850.32,
+    "pred_tl_max": 10666.37,
+    "pred_tl_max_min_ratio": 1.0828,
+    "seen_codes_median_pred_tl": 10323.72,
+    "max_unseen_deviation_pct_vs_seen_median": 4.59,
+    "max_unseen_ratio_vs_seen_median": 1.0481,
+    "per_code_results": [
+      {
+        "landcover_code": "10",
+        "in_training": true,
+        "train_n": 109,
+        "raster_pixels": 626126,
+        "raster_share_pct": 71.4352,
+        "pred_log": 9.257112,
+        "pred_tl": 10666.37,
+        "p10_cqr_tl": 6371.22,
+        "p50_tl": 9484.03,
+        "p90_cqr_tl": 14266.46,
+        "point_in_interval": true
+      },
+      {
+        "landcover_code": "20",
+        "in_training": true,
+        "train_n": 9,
+        "raster_pixels": 20349,
+        "raster_share_pct": 2.3216,
+        "pred_log": 9.212542,
+        "pred_tl": 10201.36,
+        "p10_cqr_tl": 6322.97,
+        "p50_tl": 9448.72,
+        "p90_cqr_tl": 14252.08,
+        "point_in_interval": true
+      },
+      {
+        "landcover_code": "30",
+        "in_training": true,
+        "train_n": 88,
+        "raster_pixels": 111178,
+        "raster_share_pct": 12.6844,
+        "pred_log": 9.236246,
+        "pred_tl": 10446.09,
+        "p10_cqr_tl": 6353.59,
+        "p50_tl": 9395.45,
+        "p90_cqr_tl": 14196.74,
+        "point_in_interval": true
+      },
+      {
+        "landcover_code": "40",
+        "in_training": true,
+        "train_n": 32,
+        "raster_pixels": 59432,
+        "raster_share_pct": 6.7806,
+        "pred_log": 9.256586,
+        "pred_tl": 10660.76,
+        "p10_cqr_tl": 6319.59,
+        "p50_tl": 9360.61,
+        "p90_cqr_tl": 14252.08,
+        "point_in_interval": true
+      },
+      {
+        "landcover_code": "50",
+        "in_training": true,
+        "train_n": 63,
+        "raster_pixels": 52133,
+        "raster_share_pct": 5.9479,
+        "pred_log": 9.195296,
+        "pred_tl": 10026.92,
+        "p10_cqr_tl": 6313.82,
+        "p50_tl": 9448.72,
+        "p90_cqr_tl": 14226.94,
+        "point_in_interval": true
+      },
+      {
+        "landcover_code": "60",
+        "in_training": false,
+        "train_n": 0,
+        "raster_pixels": 5125,
+        "raster_share_pct": 0.5847,
+        "pred_log": 9.177528,
+        "pred_tl": 9850.32,
+        "p10_cqr_tl": 6322.97,
+        "p50_tl": 9448.72,
+        "p90_cqr_tl": 14252.08,
+        "point_in_interval": true
+      },
+      {
+        "landcover_code": "80",
+        "in_training": true,
+        "train_n": 1,
+        "raster_pixels": 1635,
+        "raster_share_pct": 0.1865,
+        "pred_log": 9.187451,
+        "pred_tl": 9948.56,
+        "p10_cqr_tl": 6322.97,
+        "p50_tl": 9448.72,
+        "p90_cqr_tl": 14252.08,
+        "point_in_interval": true
+      },
+      {
+        "landcover_code": "90",
+        "in_training": false,
+        "train_n": 0,
+        "raster_pixels": 517,
+        "raster_share_pct": 0.059,
+        "pred_log": 9.177528,
+        "pred_tl": 9850.32,
+        "p10_cqr_tl": 6322.97,
+        "p50_tl": 9448.72,
+        "p90_cqr_tl": 14252.08,
+        "point_in_interval": true
+      }
+    ]
+  },
+  "check3_point_vs_cqr_consistency": {
+    "p1_oof": {
+      "n_samples": 302,
+      "p10_lt_p90": {
+        "count": 302,
+        "pct": 100.0
+      },
+      "inside_interval": {
+        "count": 302,
+        "pct": 100.0
+      },
+      "below_p10": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "above_p90": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "outside_examples_top10": []
+    },
+    "full_fit_deployment_bundle": {
+      "n_samples": 302,
+      "p10_lt_p90": {
+        "count": 302,
+        "pct": 100.0
+      },
+      "inside_interval": {
+        "count": 302,
+        "pct": 100.0
+      },
+      "below_p10": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "above_p90": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "outside_examples_top10": []
+    }
+  }
+}

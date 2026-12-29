@@ -1,14 +1,20 @@
 .venv/
-__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
 *.tmp
 
 # Raw & private listing data (contains ilan_no / url / source records)
 data/raw/
+data/rasters_v2_raw/
+private_report/
+backups/
+cache/
+
+# Legacy v1 private / intermediate files
 data/processed/oof_predictions_private.csv
 data/processed/value_points.*
 data/processed/regression_dataset.csv
 data/processed/regression_dataset_enriched.csv
 
-# Private deliverables & report drafts (local only)
-private_report/
 

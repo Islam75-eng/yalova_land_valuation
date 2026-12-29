@@ -1,0 +1,683 @@
+{
+  "phase": "phase4_generate_maps_v2",
+  "timestamp_utc": "2026-12-29T03:52:28.198296+00:00",
+  "model_version": "v2.0.0",
+  "winning_model": "CatBoost_Default",
+  "feature_contract": "S5_Greedy_Forward_From_Tier1",
+  "global_duan_smearing_factor": 1.017994,
+  "reference_parcels": {
+    "primary": {
+      "name": "Konut_575m2",
+      "area_m2": 575.0,
+      "log_area_m2": 6.356108,
+      "imar_durumu": "Konut",
+      "tapu_durumu": "Müstakil Tapulu",
+      "is_imarli": 1,
+      "is_mustakil": 1,
+      "has_emsal": 0,
+      "has_gabari": 0,
+      "kaks_emsal_num": null,
+      "gabari_num": null,
+      "imputer_fills": {
+        "kaks_emsal_num": 0.5,
+        "gabari_num": 7.5
+      }
+    },
+    "counterfactual": {
+      "name": "Tarla_575m2",
+      "area_m2": 575.0,
+      "log_area_m2": 6.356108,
+      "imar_durumu": "Tarla",
+      "tapu_durumu": "Müstakil Tapulu",
+      "is_imarli": 0,
+      "is_mustakil": 1,
+      "has_emsal": 0,
+      "has_gabari": 0,
+      "kaks_emsal_num": null,
+      "gabari_num": null
+    }
+  },
+  "grid_alignment": {
+    "n_input_rasters_checked": 17,
+    "crs": "EPSG:32635",
+    "shape": [
+      1105,
+      2187
+    ],
+    "transform": [
+      30.0,
+      0.0,
+      650670.0,
+      0.0,
+      -30.0,
+      4513350.0
+    ],
+    "valid_pixels": 876495,
+    "mask_diff_pixels": 0,
+    "unassigned_coastal_edge_pixels": 5426
+  },
+  "training_vs_raster_range_check": [
+    {
+      "feature": "ndvi_buf330m",
+      "raster_file": "yalova_v2_ndvi_buf330m_30m.tif",
+      "log1p_applied": false,
+      "train_min": 0.15844,
+      "train_median": 0.44501,
+      "train_max": 0.84947,
+      "raster_min": -0.0065,
+      "raster_median": 0.70699,
+      "raster_max": 0.92126,
+      "within_raster_range": true
+    },
+    {
+      "feature": "ndbi_buf330m",
+      "raster_file": "yalova_v2_ndbi_buf330m_30m.tif",
+      "log1p_applied": false,
+      "train_min": -0.34857,
+      "train_median": -0.05331,
+      "train_max": 0.11261,
+      "raster_min": -0.4466,
+      "raster_median": -0.21818,
+      "raster_max": 0.18318,
+      "within_raster_range": true
+    },
+    {
+      "feature": "mndwi",
+      "raster_file": "yalova_v2_mndwi_30m.tif",
+      "log1p_applied": false,
+      "train_min": -0.64819,
+      "train_median": -0.4591,
+      "train_max": 0.05116,
+      "raster_min": -0.75734,
+      "raster_median": -0.54008,
+      "raster_max": 0.55875,
+      "within_raster_range": true
+    },
+    {
+      "feature": "elevation",
+      "raster_file": "yalova_v2_elevation_30m.tif",
+      "log1p_applied": false,
+      "train_min": -1.0,
+      "train_median": 59.0,
+      "train_max": 552.0,
+      "raster_min": -5.0,
+      "raster_median": 229.0,
+      "raster_max": 919.0,
+      "within_raster_range": true
+    },
+    {
+      "feature": "slope",
+      "raster_file": "yalova_v2_slope_30m.tif",
+      "log1p_applied": false,
+      "train_min": 0.27896,
+      "train_median": 6.85777,
+      "train_max": 31.83422,
+      "raster_min": 0.0,
+      "raster_median": 11.59734,
+      "raster_max": 54.34588,
+      "within_raster_range": true
+    },
+    {
+      "feature": "builtup_share330m",
+      "raster_file": "yalova_v2_builtup_share330m_30m.tif",
+      "log1p_applied": false,
+      "train_min": 0.0,
+      "train_median": 0.09651,
+      "train_max": 0.9994,
+      "raster_min": 0.0,
+      "raster_median": 0.0,
+      "raster_max": 1.0,
+      "within_raster_range": true
+    },
+    {
+      "feature": "builtup_prob2026",
+      "raster_file": "yalova_v2_builtup_prob2026_30m.tif",
+      "log1p_applied": false,
+      "train_min": 0.02694,
+      "train_median": 0.46692,
+      "train_max": 0.77062,
+      "raster_min": 0.01951,
+      "raster_median": 0.03505,
+      "raster_max": 0.77934,
+      "within_raster_range": true
+    },
+    {
+      "feature": "log_viirs_buf330m",
+      "raster_file": "yalova_v2_viirs_buf330m_30m.tif",
+      "log1p_applied": true,
+      "train_min": 0.56372,
+      "train_median": 2.46817,
+      "train_max": 4.17843,
+      "raster_min": 0.39943,
+      "raster_median": 0.95365,
+      "raster_max": 5.00606,
+      "within_raster_range": true
+    },
+    {
+      "feature": "log_dist_city_center",
+      "raster_file": "yalova_v2_dist_city_center_30m.tif",
+      "log1p_applied": true,
+      "train_min": 6.44161,
+      "train_median": 9.26122,
+      "train_max": 10.70124,
+      "raster_min": 0.0,
+      "raster_median": 9.65644,
+      "raster_max": 10.71905,
+      "within_raster_range": true
+    },
+    {
+      "feature": "log_dist_main_roads",
+      "raster_file": "yalova_v2_dist_main_roads_30m.tif",
+      "log1p_applied": true,
+      "train_min": 0.0,
+      "train_median": 6.73106,
+      "train_max": 8.76194,
+      "raster_min": 0.0,
+      "raster_median": 7.57087,
+      "raster_max": 9.03484,
+      "within_raster_range": true
+    },
+    {
+      "feature": "log_dist_public_transport",
+      "raster_file": "yalova_v2_dist_public_transport_30m.tif",
+      "log1p_applied": true,
+      "train_min": 0.0,
+      "train_median": 7.49755,
+      "train_max": 9.46825,
+      "raster_min": 0.0,
+      "raster_median": 8.32611,
+      "raster_max": 9.5409,
+      "within_raster_range": true
+    },
+    {
+      "feature": "log_dist_schools",
+      "raster_file": "yalova_v2_dist_schools_30m.tif",
+      "log1p_applied": true,
+      "train_min": 0.0,
+      "train_median": 7.15443,
+      "train_max": 9.63708,
+      "raster_min": 0.0,
+      "raster_median": 8.34318,
+      "raster_max": 9.65175,
+      "within_raster_range": true
+    },
+    {
+      "feature": "log_dist_hospitals",
+      "raster_file": "yalova_v2_dist_hospitals_30m.tif",
+      "log1p_applied": true,
+      "train_min": 0.0,
+      "train_median": 8.0704,
+      "train_max": 9.21884,
+      "raster_min": 0.0,
+      "raster_median": 8.49016,
+      "raster_max": 9.37476,
+      "within_raster_range": true
+    },
+    {
+      "feature": "log_dist_parks",
+      "raster_file": "yalova_v2_dist_parks_30m.tif",
+      "log1p_applied": true,
+      "train_min": 0.0,
+      "train_median": 7.02349,
+      "train_max": 8.87941,
+      "raster_min": 0.0,
+      "raster_median": 8.06232,
+      "raster_max": 9.22336,
+      "within_raster_range": true
+    },
+    {
+      "feature": "log_dist_coast",
+      "raster_file": "yalova_v2_dist_coast_30m.tif",
+      "log1p_applied": true,
+      "train_min": 0.0,
+      "train_median": 7.48592,
+      "train_max": 9.60064,
+      "raster_min": 0.0,
+      "raster_median": 8.40196,
+      "raster_max": 9.70388,
+      "within_raster_range": true
+    },
+    {
+      "feature": "log_commercial_density_500m",
+      "raster_file": "yalova_v2_commercial_density_500m_30m.tif",
+      "log1p_applied": true,
+      "train_min": 0.0,
+      "train_median": 0.0,
+      "train_max": 4.34381,
+      "raster_min": 0.0,
+      "raster_median": 0.0,
+      "raster_max": 4.68213,
+      "within_raster_range": true
+    }
+  ],
+  "landcover_code_counts": {
+    "raster": {
+      "10": 626126,
+      "20": 20349,
+      "30": 111178,
+      "40": 59432,
+      "50": 52133,
+      "60": 5125,
+      "80": 1635,
+      "90": 517
+    },
+    "training": {
+      "10": 109,
+      "30": 88,
+      "50": 63,
+      "40": 32,
+      "20": 9,
+      "80": 1
+    }
+  },
+  "inference_performance": {
+    "chunk_size": 50000,
+    "n_chunks": 18,
+    "total_inference_seconds": 50.978,
+    "sec_per_10k_pixels": 0.5816
+  },
+  "pixel_level_consistency_and_ood": {
+    "valid_pixels": 876495,
+    "p10_lt_p90_count": 876495,
+    "p10_lt_p90_pct": 100.0,
+    "p10_le_pred_le_p90_count": 876490,
+    "p10_le_pred_le_p90_pct": 99.9994,
+    "pred_lt_p10_count": 0,
+    "pred_lt_p10_pct": 0.0,
+    "pred_gt_p90_count": 5,
+    "pred_gt_p90_pct": 0.0006,
+    "zoning_premium_gt_1_pct": 100.0,
+    "ood_thresholds": {
+      "p95": 4.8341,
+      "p99": 6.1811
+    },
+    "ood_in_domain_count": 816205,
+    "ood_in_domain_pct": 93.1215,
+    "ood_moderate_count": 58644,
+    "ood_moderate_pct": 6.6907,
+    "ood_high_count": 1646,
+    "ood_high_pct": 0.1878
+  },
+  "output_rasters": {
+    "pred_konut_tl": {
+      "valid_pixels": 876495,
+      "min": 1960.3604,
+      "q1": 4576.1032,
+      "median": 6264.739,
+      "q3": 8355.3319,
+      "p95": 15532.4247,
+      "max": 24660.7048,
+      "mean": 7166.6268,
+      "description": "Predicted Konut 575m2 (TL/m2)",
+      "file_path": "outputs/v2/rasters/yalova_v2_predicted_price_konut_30m.tif",
+      "file_size_mb": 3.195,
+      "crs": "EPSG:32635",
+      "shape": [
+        1105,
+        2187
+      ],
+      "dtype": "float32"
+    },
+    "price_index_konut": {
+      "valid_pixels": 876495,
+      "min": 31.292,
+      "q1": 73.0454,
+      "median": 100.0,
+      "q3": 133.3708,
+      "p95": 247.9341,
+      "max": 393.643,
+      "mean": 114.3963,
+      "description": "Price Index Konut 575m2 (Median=100)",
+      "file_path": "outputs/v2/rasters/yalova_v2_price_index_konut_30m.tif",
+      "file_size_mb": 3.197,
+      "crs": "EPSG:32635",
+      "shape": [
+        1105,
+        2187
+      ],
+      "dtype": "float32"
+    },
+    "p10_cqr_tl": {
+      "valid_pixels": 876495,
+      "min": 663.1826,
+      "q1": 1277.4432,
+      "median": 1926.4787,
+      "q3": 3886.4414,
+      "p95": 7821.675,
+      "max": 9647.3169,
+      "mean": 2885.5545,
+      "description": "CQR P10 Lower Bound (TL/m2)",
+      "file_path": "outputs/v2/rasters/yalova_v2_cqr_p10_30m.tif",
+      "file_size_mb": 3.011,
+      "crs": "EPSG:32635",
+      "shape": [
+        1105,
+        2187
+      ],
+      "dtype": "float32"
+    },
+    "p90_cqr_tl": {
+      "valid_pixels": 876495,
+      "min": 6848.854,
+      "q1": 8283.8647,
+      "median": 10381.6304,
+      "q3": 13285.3354,
+      "p95": 24924.1906,
+      "max": 38516.8751,
+      "mean": 12021.9142,
+      "description": "CQR P90 Upper Bound (TL/m2)",
+      "file_path": "outputs/v2/rasters/yalova_v2_cqr_p90_30m.tif",
+      "file_size_mb": 2.828,
+      "crs": "EPSG:32635",
+      "shape": [
+        1105,
+        2187
+      ],
+      "dtype": "float32"
+    },
+    "cqr_ratio": {
+      "valid_pixels": 876495,
+      "min": 1.7129,
+      "q1": 3.3986,
+      "median": 5.1696,
+      "q3": 7.4097,
+      "p95": 9.7061,
+      "max": 13.0181,
+      "mean": 5.5085,
+      "description": "CQR Relative Uncertainty (P90/P10)",
+      "file_path": "outputs/v2/rasters/yalova_v2_cqr_uncertainty_ratio_30m.tif",
+      "file_size_mb": 3.155,
+      "crs": "EPSG:32635",
+      "shape": [
+        1105,
+        2187
+      ],
+      "dtype": "float32"
+    },
+    "ood_dist": {
+      "valid_pixels": 876495,
+      "min": 1.2819,
+      "q1": 3.0248,
+      "median": 3.6003,
+      "q3": 4.0879,
+      "p95": 5.0348,
+      "max": 9.7986,
+      "mean": 3.5978,
+      "description": "OOD Mean 5-NN Distance (std. 23-feat)",
+      "file_path": "outputs/v2/rasters/yalova_v2_ood_distance_30m.tif",
+      "file_size_mb": 3.274,
+      "crs": "EPSG:32635",
+      "shape": [
+        1105,
+        2187
+      ],
+      "dtype": "float32"
+    },
+    "pred_tarla_tl": {
+      "valid_pixels": 876495,
+      "min": 815.9147,
+      "q1": 1930.3801,
+      "median": 2707.3122,
+      "q3": 3939.8627,
+      "p95": 9151.1539,
+      "max": 15264.9348,
+      "mean": 3482.9923,
+      "description": "Predicted Tarla 575m2 (TL/m2)",
+      "file_path": "outputs/v2/rasters/yalova_v2_predicted_price_tarla_30m.tif",
+      "file_size_mb": 3.242,
+      "crs": "EPSG:32635",
+      "shape": [
+        1105,
+        2187
+      ],
+      "dtype": "float32"
+    }
+  },
+  "zoning_premium_summary": {
+    "valid_pixels": 876495,
+    "min": 1.3917,
+    "q1": 2.0756,
+    "median": 2.2765,
+    "q3": 2.3955,
+    "p95": 2.5184,
+    "max": 2.7237,
+    "mean": 2.2079
+  },
+  "province_median_konut_tl": 6264.74,
+  "district_zonal_stats_summary": [
+    {
+      "district": "Merkez",
+      "valid_pixels": 165355,
+      "area_km2": 148.82,
+      "pred_median_tl": 5668.9,
+      "pred_mean_tl": 7384.2,
+      "pred_p10_tl": 3598.8,
+      "pred_p90_tl": 13983.5,
+      "price_index_median": 90.49,
+      "pct_area_index_gt_150": 23.71,
+      "tarla_median_tl": 2414.8,
+      "zoning_premium_median": 2.312,
+      "cqr_ratio_median": 3.937,
+      "cqr_width_median_tl": 6700.0,
+      "ood_dist_median": 3.504,
+      "pct_in_domain": 97.05,
+      "pct_moderate_ood": 2.79,
+      "pct_high_ood": 0.17
+    },
+    {
+      "district": "Çiftlikköy",
+      "valid_pixels": 159075,
+      "area_km2": 143.17,
+      "pred_median_tl": 5634.2,
+      "pred_mean_tl": 7209.3,
+      "pred_p10_tl": 3836.3,
+      "pred_p90_tl": 13096.8,
+      "price_index_median": 89.93,
+      "pct_area_index_gt_150": 22.67,
+      "tarla_median_tl": 2382.9,
+      "zoning_premium_median": 2.313,
+      "cqr_ratio_median": 3.963,
+      "cqr_width_median_tl": 6769.6,
+      "ood_dist_median": 3.052,
+      "pct_in_domain": 98.04,
+      "pct_moderate_ood": 1.83,
+      "pct_high_ood": 0.13
+    },
+    {
+      "district": "Çınarcık",
+      "valid_pixels": 179846,
+      "area_km2": 161.86,
+      "pred_median_tl": 6841.1,
+      "pred_mean_tl": 7051.3,
+      "pred_p10_tl": 3378.4,
+      "pred_p90_tl": 11255.3,
+      "price_index_median": 109.2,
+      "pct_area_index_gt_150": 18.66,
+      "tarla_median_tl": 2875.0,
+      "zoning_premium_median": 2.341,
+      "cqr_ratio_median": 6.205,
+      "cqr_width_median_tl": 8984.1,
+      "ood_dist_median": 4.007,
+      "pct_in_domain": 84.74,
+      "pct_moderate_ood": 14.96,
+      "pct_high_ood": 0.31
+    },
+    {
+      "district": "Altınova",
+      "valid_pixels": 122792,
+      "area_km2": 110.51,
+      "pred_median_tl": 6249.9,
+      "pred_mean_tl": 8361.3,
+      "pred_p10_tl": 3340.2,
+      "pred_p90_tl": 16755.9,
+      "price_index_median": 99.76,
+      "pct_area_index_gt_150": 33.76,
+      "tarla_median_tl": 2837.3,
+      "zoning_premium_median": 2.125,
+      "cqr_ratio_median": 3.954,
+      "cqr_width_median_tl": 6990.7,
+      "ood_dist_median": 3.175,
+      "pct_in_domain": 98.17,
+      "pct_moderate_ood": 1.63,
+      "pct_high_ood": 0.19
+    },
+    {
+      "district": "Armutlu",
+      "valid_pixels": 190378,
+      "area_km2": 171.34,
+      "pred_median_tl": 6869.6,
+      "pred_mean_tl": 6681.3,
+      "pred_p10_tl": 3207.5,
+      "pred_p90_tl": 9037.5,
+      "price_index_median": 109.66,
+      "pct_area_index_gt_150": 8.28,
+      "tarla_median_tl": 3009.9,
+      "zoning_premium_median": 2.233,
+      "cqr_ratio_median": 7.327,
+      "cqr_width_median_tl": 9805.3,
+      "ood_dist_median": 3.898,
+      "pct_in_domain": 91.74,
+      "pct_moderate_ood": 8.18,
+      "pct_high_ood": 0.09
+    },
+    {
+      "district": "Termal",
+      "valid_pixels": 53623,
+      "area_km2": 48.26,
+      "pred_median_tl": 5187.9,
+      "pred_mean_tl": 5920.5,
+      "pred_p10_tl": 3455.3,
+      "pred_p90_tl": 8884.0,
+      "price_index_median": 82.81,
+      "pct_area_index_gt_150": 7.82,
+      "tarla_median_tl": 2184.4,
+      "zoning_premium_median": 2.313,
+      "cqr_ratio_median": 4.648,
+      "cqr_width_median_tl": 6591.5,
+      "ood_dist_median": 3.779,
+      "pct_in_domain": 90.84,
+      "pct_moderate_ood": 9.12,
+      "pct_high_ood": 0.03
+    },
+    {
+      "district": "All Yalova",
+      "valid_pixels": 876495,
+      "area_km2": 788.85,
+      "pred_median_tl": 6264.7,
+      "pred_mean_tl": 7166.6,
+      "pred_p10_tl": 3384.4,
+      "pred_p90_tl": 12762.5,
+      "price_index_median": 100.0,
+      "pct_area_index_gt_150": 19.49,
+      "tarla_median_tl": 2707.3,
+      "zoning_premium_median": 2.277,
+      "cqr_ratio_median": 5.17,
+      "cqr_width_median_tl": 8152.6,
+      "ood_dist_median": 3.6,
+      "pct_in_domain": 93.12,
+      "pct_moderate_ood": 6.69,
+      "pct_high_ood": 0.19
+    }
+  ],
+  "v1_vs_v2_province_map_comparison": {
+    "v1_0_0": {
+      "model_version": "v1.0.0",
+      "winning_model": "LightGBM",
+      "smearing_factor": 1.0489341395965306,
+      "n_samples": 303,
+      "reference_area_m2": 575.0,
+      "reference_imar": "Konut",
+      "predicted_price_tl": {
+        "valid_pixels": 937320,
+        "min": 2984.0881,
+        "q1": 4727.001,
+        "median": 6638.4639,
+        "q3": 8775.907,
+        "p95": 14144.2146,
+        "max": 22909.6016,
+        "mean": 7359.5125,
+        "shape": [
+          1095,
+          2258
+        ],
+        "crs": "EPSG:32635",
+        "file_size_mb": 1.793
+      },
+      "price_index": {
+        "valid_pixels": 937320,
+        "min": 44.9515,
+        "q1": 71.2062,
+        "median": 100.0,
+        "q3": 132.1979,
+        "p95": 213.0646,
+        "max": 345.1039,
+        "mean": 110.8617,
+        "shape": [
+          1095,
+          2258
+        ],
+        "crs": "EPSG:32635",
+        "file_size_mb": 1.794
+      }
+    },
+    "v2_0_0": {
+      "model_version": "v2.0.0",
+      "winning_model": "CatBoost_Default",
+      "global_duan_smearing_factor": 1.017994,
+      "n_samples": 302,
+      "reference_area_m2": 575.0,
+      "reference_imar": "Konut",
+      "predicted_price_tl": {
+        "valid_pixels": 876495,
+        "min": 1960.3604,
+        "q1": 4576.1032,
+        "median": 6264.739,
+        "q3": 8355.3319,
+        "p95": 15532.4247,
+        "max": 24660.7048,
+        "mean": 7166.6268,
+        "description": "Predicted Konut 575m2 (TL/m2)",
+        "file_path": "outputs/v2/rasters/yalova_v2_predicted_price_konut_30m.tif",
+        "file_size_mb": 3.195,
+        "crs": "EPSG:32635",
+        "shape": [
+          1105,
+          2187
+        ],
+        "dtype": "float32"
+      },
+      "price_index": {
+        "valid_pixels": 876495,
+        "min": 31.292,
+        "q1": 73.0454,
+        "median": 100.0,
+        "q3": 133.3708,
+        "p95": 247.9341,
+        "max": 393.643,
+        "mean": 114.3963,
+        "description": "Price Index Konut 575m2 (Median=100)",
+        "file_path": "outputs/v2/rasters/yalova_v2_price_index_konut_30m.tif",
+        "file_size_mb": 3.197,
+        "crs": "EPSG:32635",
+        "shape": [
+          1105,
+          2187
+        ],
+        "dtype": "float32"
+      },
+      "zoning_premium_konut_over_tarla": {
+        "valid_pixels": 876495,
+        "min": 1.3917,
+        "q1": 2.0756,
+        "median": 2.2765,
+        "q3": 2.3955,
+        "p95": 2.5184,
+        "max": 2.7237,
+        "mean": 2.2079
+      }
+    },
+    "delta_median_konut_tl": -373.72,
+    "delta_mean_konut_tl": -192.89,
+    "note": "Both maps evaluate a standardized 575 m2 Konut Müstakil Tapulu parcel. v2.0.0 uses CatBoost_Default on the tightened OSM-clipped land mask (876,495 px vs v1.0.0 937,320 px), 26 pruned features (S5_Greedy_Forward_From_Tier1), and global Duan smearing 1.017994."
+  }
+}

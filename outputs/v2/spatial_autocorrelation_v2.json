@@ -1,0 +1,70 @@
+{
+  "dataset_version": "v2.0.0",
+  "variable": "log_unit_tl_m2 (log1p(unit_tl_m2))",
+  "crs": "EPSG:32635",
+  "n_samples": 302,
+  "primary_weights": "KNN(k=6), row-standardized",
+  "permutations": 999,
+  "random_seed": 42,
+  "global_moran_k6": {
+    "k": 6,
+    "I": 0.6887,
+    "expected_I": -0.0033,
+    "z_sim": 22.7281,
+    "p_sim": 0.001,
+    "permutations": 999
+  },
+  "sensitivity": {
+    "k=4": {
+      "k": 4,
+      "I": 0.6952,
+      "expected_I": -0.0033,
+      "z_sim": 18.7917,
+      "p_sim": 0.001,
+      "permutations": 999
+    },
+    "k=6": {
+      "k": 6,
+      "I": 0.6887,
+      "expected_I": -0.0033,
+      "z_sim": 22.7281,
+      "p_sim": 0.001,
+      "permutations": 999
+    },
+    "k=8": {
+      "k": 8,
+      "I": 0.6602,
+      "expected_I": -0.0033,
+      "z_sim": 25.3143,
+      "p_sim": 0.001,
+      "permutations": 999
+    }
+  },
+  "lisa_p_threshold": 0.05,
+  "lisa_cluster_counts": {
+    "HH": 60,
+    "LL": 56,
+    "HL": 2,
+    "LH": 3,
+    "ns": 181
+  },
+  "comparison_v1": {
+    "v1": {
+      "I": 0.6062,
+      "p_sim": 0.001,
+      "z_sim": 20.059,
+      "k": 6,
+      "n_samples": 303
+    },
+    "v2_k6": {
+      "k": 6,
+      "I": 0.6887,
+      "expected_I": -0.0033,
+      "z_sim": 22.7281,
+      "p_sim": 0.001,
+      "permutations": 999
+    },
+    "delta_I": 0.0825,
+    "delta_z_sim": 2.6691
+  }
+}
